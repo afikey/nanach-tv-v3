@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+/* Force landscape in fullscreen */
+:fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  transform: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: black !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+:fullscreen .video-container {
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+:fullscreen #strimm-iframe {
+  width: 100% !important;
+  height: calc(100% + 38px) !important;
+  transform: none !important;
+  object-fit: contain !important;
+  position: absolute !important;
+  top: -38px !important;
+  left: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Portrait mode in fullscreen */
+@media (orientation: portrait) {
+  :fullscreen {
+    transform: rotate(90deg) !important;
+    transform-origin: left bottom !important;
+    width: 100vh !important;
+    height: 100vw !important;
+    position: absolute !important;
+    top: -100vw !important;
+    left: 0 !important;
+  }
+
+  :fullscreen .video-container {
+    width: 100vh !important;
+    height: 100vw !important;
+  }
+
+  :fullscreen #strimm-iframe {
+    width: 100vh !important;
+    height: calc(100vw + 38px) !important;
+    top: -38px !important;
+  }
+}
+
+/* Webkit fullscreen */
+:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  background: black !important;
+}
+
+:-webkit-full-screen #strimm-iframe {
+  width: 100% !important;
+  height: calc(100% + 38px) !important;
+  top: -38px !important;
+}
+
+/* Firefox fullscreen */
+:-moz-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  background: black !important;
+}
+
+:-moz-full-screen #strimm-iframe {
+  width: 100% !important;
+  height: calc(100% + 38px) !important;
+  top: -38px !important;
+}
+
+/* MS Edge fullscreen */
+:-ms-fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  background: black !important;
+}
+
+:-ms-fullscreen #strimm-iframe {
+  width: 100% !important;
+  height: calc(100% + 38px) !important;
+  top: -38px !important;
+}
+
+/* Prevent scrolling and bouncing */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  background: #050714;
+  color: white;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y pinch-zoom;
+}
+
+html {
+  height: -webkit-fill-available;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Keep video playing in background */
+iframe {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 1 !important;
+}
+
+/* Fix iframe visibility in background */
+#strimm-iframe {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+  z-index: 1 !important;
+}
+
+/* Fix iframe audio in background */
+#strimm-iframe[allow*="autoplay"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 1 !important;
+}
+
+#root {
+  height: 100vh;
+  height: -webkit-fill-available;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(to bottom, #050714, #0a1128);
+}
+
+/* Static space background */
+#root::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background-image: 
+    radial-gradient(1px 1px at 10% 10%, rgba(255, 255, 255, 0.1) 50%, transparent 100%),
+    radial-gradient(1px 1px at 20% 20%, rgba(255, 255, 255, 0.1) 50%, transparent 100%),
+    radial-gradient(1px 1px at 30% 30%, rgba(255, 255, 255, 0.1) 50%, transparent 100%),
+    radial-gradient(1px 1px at 40% 40%, rgba(255, 255, 255, 0.1) 50%, transparent 100%),
+    radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, 0.1) 50%, transparent 100%),
+    radial-gradient(1px 1px at 60% 60%, rgba(255, 255, 255, 0.1) 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 70%, rgba(255, 255, 255, 0.1) 50%, transparent 100%),
+    radial-gradient(1px 1px at 80% 80%, rgba(255, 255, 255, 0.1) 50%, transparent 100%),
+    radial-gradient(1px 1px at 90% 90%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+  opacity: 0.5;
+}
+
+/* Fix iframe positioning */
+#strimm-iframe {
+  position: absolute !important;
+  top: -38px !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: calc(100% + 38px) !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Fix video container */
+.video-container {
+  position: relative !important;
+  width: 100% !important;
+  padding-bottom: 56.25% !important; /* 16:9 Aspect Ratio */
+  overflow: hidden !important;
+}
+
+/* Fix fullscreen mode */
+.fullscreen-video {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 9999 !important;
+  background: black !important;
+}
+
+/* Fix mobile video positioning */
+@media (max-width: 768px) {
+  #strimm-iframe {
+    top: -38px !important;
+  }
+  
+  .video-container {
+    margin-top: -8px !important;
+  }
+}
+
+/* Custom scrollbar - Minimal width */
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Firefox scrollbar - Minimal width */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Prevent text selection */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* iOS-specific button optimizations */
+button, a {
+  touch-action: manipulation;
+  cursor: pointer;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
+  -webkit-touch-callout: none;
+}
+
+button:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+a:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* Allow text selection in specific elements */
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Allow scrolling in about page */
+.overflow-y-auto {
+  overflow-y: auto !important;
+  scrollbar-gutter: stable;
+}
+
+/* Custom range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.1);
+  height: 4px;
+  border-radius: 2px;
+}
+
+input[type="range"]::-moz-range-track {
+  background: rgba(255, 255, 255, 0.1);
+  height: 4px;
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  background-color: #fff;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+  border: none;
+  background-color: #fff;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+input[type="range"]:focus {
+  outline: none;
+}
+
+input[type="range"]:focus::-webkit-slider-thumb {
+  background-color: #fff;
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+input[type="range"]:focus::-moz-range-thumb {
+  background-color: #fff;
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  background-color: #fff;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+input[type="range"]:hover::-moz-range-thumb {
+  background-color: #fff;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  background-color: #fff;
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: scale(1.1);
+}
+
+input[type="range"]:active::-moz-range-thumb {
+  background-color: #fff;
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: scale(1.1);
+}
+
+.max-h-[80vh] {
+  max-height: 80vh;
+}
+
+/* Ensure proper scrolling in fullscreen */
+:fullscreen .overflow-y-auto {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Show tooltips only on hover with mouse */
+@media (hover: hover) {
+  [data-tooltip]:before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 12px;
+    white-space: nowrap;
+    border-radius: 6px;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+  }
+
+  [data-tooltip]:after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  [data-tooltip]:hover:before,
+  [data-tooltip]:hover:after {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Hide tooltips on touch devices */
+@media (hover: none) {
+  [data-tooltip]:before,
+  [data-tooltip]:after {
+    display: none;
+  }
+}
